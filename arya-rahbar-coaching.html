@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arya Rahbar — Youth Powerlifting Coach</title>
+  <meta name="description" content="Arya Rahbar — competitive powerlifter and youth strength coach based in North York, Ontario. 1st place Sub-Junior division. Safe, structured coaching for young athletes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F2F2F2;
+      --warm-white: #FFFFFF;
+      --ink: #1A1714;
+      --ink-60: rgba(26,23,20,0.6);
+      --ink-20: rgba(26,23,20,0.12);
+      --ink-08: rgba(26,23,20,0.06);
+      --accent: #1A1714;
+      --accent-light: #E8E8E6;
+      --accent-hover: #000000;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--warm-white);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(253,252,250,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ink-20);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 1px 20px rgba(26,23,20,0.06); }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.825rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-60);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink);
+      color: var(--warm-white) !important;
+      padding: 0.55rem 1.25rem;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 3rem;
+      border-right: 1px solid var(--ink-20);
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.75rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--ink-60);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-radius: 2px;
+    }
+    .btn-dark { background: var(--ink); color: var(--warm-white); border-color: var(--ink); }
+    .btn-dark:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink-20); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2.5rem 3rem;
+      border-bottom: 1px solid var(--ink-20);
+    }
+    .stat-block:last-child { border-bottom: none; }
+    .stat-block.accent-bg {
+      background: var(--accent);
+      color: var(--warm-white);
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+      color: inherit;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+    .stat-block:not(.accent-bg) .stat-label { color: var(--ink-60); }
+    .stat-block:not(.accent-bg) .stat-num { color: var(--ink); }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--ink-20);
+      border-bottom: 1px solid var(--ink-20);
+      padding: 0.9rem 0;
+      background: var(--cream);
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-track span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-60);
+      padding: 0 2.5rem;
+    }
+    .marquee-track .sep { color: var(--accent); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS ── */
+    .section { padding: 7rem 3rem; max-width: 1200px; margin: 0 auto; }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-tag::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h2.display {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+    h2.display em { font-style: italic; color: var(--accent); }
+
+    /* ── ABOUT ── */
+    #about { border-top: 1px solid var(--ink-20); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .about-body {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--ink-60);
+      margin-bottom: 1.25rem;
+    }
+    .certs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .cert {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border: 1px solid var(--ink-20);
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+      background: var(--cream);
+    }
+
+    .about-right {}
+    .pillar {
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--ink-20);
+    }
+    .pillar:first-child { border-top: 1px solid var(--ink-20); }
+    .pillar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+    .pillar-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .pillar-num {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--ink-60);
+    }
+    .pillar-body {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink-60);
+    }
+
+    /* ── PROGRAMS ── */
+    #programs { border-top: 1px solid var(--ink-20); }
+    .programs-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+    .programs-intro p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--ink-60);
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--ink-20);
+    }
+    .prog-card {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--ink-20);
+      transition: background 0.25s;
+      position: relative;
+    }
+    .prog-card:last-child { border-right: none; }
+    .prog-card:hover { background: var(--cream); }
+    .prog-card.featured { background: var(--ink); color: var(--warm-white); }
+    .prog-card.featured:hover { background: #2a2420; }
+    .pop-badge {
+      position: absolute;
+      top: 0; left: 2rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      transform: translateY(-50%);
+      border-radius: 1px;
+    }
+    .prog-level {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .prog-card.featured .prog-level { color: rgba(255,255,255,0.5); }
+    .prog-name {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      color: inherit;
+    }
+    .prog-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+      color: var(--ink-60);
+    }
+    .prog-card.featured .prog-desc { color: rgba(255,255,255,0.6); }
+    .prog-list { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .prog-list li {
+      font-size: 0.83rem;
+      font-weight: 300;
+      color: var(--ink-60);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      line-height: 1.5;
+    }
+    .prog-card.featured .prog-list li { color: rgba(255,255,255,0.65); }
+    .prog-list li::before {
+      content: '—';
+      color: var(--accent);
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      margin-top: 0.15rem;
+    }
+    .prog-card.featured .prog-list li::before { color: rgba(255,255,255,0.35); }
+    .prog-btn {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink-20);
+      padding-bottom: 2px;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .prog-btn:hover { border-color: var(--ink); }
+    .prog-card.featured .prog-btn {
+      color: rgba(255,255,255,0.85);
+      border-color: rgba(255,255,255,0.3);
+    }
+    .prog-card.featured .prog-btn:hover { border-color: rgba(255,255,255,0.85); color: #fff; }
+
+    /* ── CONTACT ── */
+    #contact { border-top: 1px solid var(--ink-20); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-left {}
+    .contact-left p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--ink-60);
+      margin-bottom: 2.5rem;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .contact-item-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-60);
+    }
+    .contact-item-val {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .contact-item-val:hover { color: var(--accent); }
+
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-60);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 300;
+      background: var(--cream);
+      border: 1px solid var(--ink-20);
+      color: var(--ink);
+      padding: 0.85rem 1rem;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--ink); }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231A1714' fill-opacity='0.4' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    .submit-btn {
+      align-self: flex-start;
+      margin-top: 0.5rem;
+      background: var(--ink);
+      color: var(--warm-white);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.95rem 2.25rem;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .submit-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--ink-20);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream);
+    }
+    footer p {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--ink-60);
+      letter-spacing: 0.04em;
+    }
+    footer .footer-right {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      color: var(--ink-60);
+      font-style: italic;
+    }
+
+    /* ── FADE IN ── */
+    .fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade.in { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.25rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 3rem 1.5rem; border-right: none; border-bottom: 1px solid var(--ink-20); }
+      .hero-right { flex-direction: row; flex-wrap: wrap; }
+      .stat-block { flex: 1 1 45%; border-right: 1px solid var(--ink-20); }
+      .stat-block:nth-child(2n) { border-right: none; }
+      .about-grid, .contact-grid, .programs-intro { grid-template-columns: 1fr; gap: 3rem; }
+      .programs-grid { grid-template-columns: 1fr; }
+      .prog-card { border-right: none; border-bottom: 1px solid var(--ink-20); }
+      .prog-card:last-child { border-bottom: none; }
+      .section { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.5rem; }
+      .nav-links .nav-cta { display: none; }
+      .hero-right { flex-direction: column; }
+      .stat-block { border-right: none; border-bottom: 1px solid var(--ink-20); }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Arya Rahbar</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Session</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Youth Powerlifting Coach · North York, ON</div>
+    <h1>Strength<br>built on<br><em>technique.</em></h1>
+    <p class="hero-sub">Competitive powerlifter and certified coach helping young athletes develop real strength, safe habits, and the confidence to perform under pressure.</p>
+    <div class="btn-group">
+      <a href="#contact" class="btn btn-dark">Book a Session</a>
+      <a href="#programs" class="btn btn-ghost">View Programs</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-block accent-bg">
+      <div class="stat-num">1st Place</div>
+      <div class="stat-label">Sub-Junior Division · Ontario</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">Athletes coached & clients served</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">2024</div>
+      <div class="stat-label">Coaching since</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Safety certifications</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" aria-hidden="true">
+    <span>Squat</span><span class="sep">·</span>
+    <span>Bench Press</span><span class="sep">·</span>
+    <span>Deadlift</span><span class="sep">·</span>
+    <span>Progressive Overload</span><span class="sep">·</span>
+    <span>Youth Strength Training</span><span class="sep">·</span>
+    <span>Safe & Structured</span><span class="sep">·</span>
+    <span>North York, Ontario</span><span class="sep">·</span>
+    <span>Competition Ready</span><span class="sep">·</span>
+    <span>Squat</span><span class="sep">·</span>
+    <span>Bench Press</span><span class="sep">·</span>
+    <span>Deadlift</span><span class="sep">·</span>
+    <span>Progressive Overload</span><span class="sep">·</span>
+    <span>Youth Strength Training</span><span class="sep">·</span>
+    <span>Safe & Structured</span><span class="sep">·</span>
+    <span>North York, Ontario</span><span class="sep">·</span>
+    <span>Competition Ready</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="section fade">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">About</div>
+        <h2 class="display">Coaching from<br><em>experience.</em></h2>
+        <p class="about-body">I'm Arya Rahbar — a competitive powerlifter and youth strength coach based in North York, Ontario. I've competed in sanctioned meets across Ontario and took 1st place in the Sub-Junior division, and I bring that same focus and discipline into every session I coach.</p>
+        <p class="about-body">I started coaching younger athletes in 2024, teaching proper barbell technique, safe progression, and the mental side of strength sport. My approach is simple: build a real foundation, track every improvement, and make the gym a place where athletes actually want to show up.</p>
+        <div class="certs-row">
+          <span class="cert">CPR & First Aid</span>
+          <span class="cert">WHMIS Certified</span>
+          <span class="cert">Bronze Cross</span>
+          <span class="cert">English & Persian</span>
+        </div>
+      </div>
+      <div>
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-title">Competitive Athlete</span>
+            <span class="pillar-num">01</span>
+          </div>
+          <p class="pillar-body">Active competitor in sanctioned Ontario powerlifting meets. I coach from lived experience — not from a textbook.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-title">Safety First</span>
+            <span class="pillar-num">02</span>
+          </div>
+          <p class="pillar-body">CPR & First Aid certified, WHMIS certified, Bronze Cross holder. Your athlete's safety is the foundation of every session.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-title">Tracked Progress</span>
+            <span class="pillar-num">03</span>
+          </div>
+          <p class="pillar-body">Every athlete logs their lifts, volume, and performance. You'll see real numbers go up, week over week.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-title">One-on-One Focus</span>
+            <span class="pillar-num">04</span>
+          </div>
+          <p class="pillar-body">Individualized attention, clear communication, and a training environment built around confidence and consistency.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<div id="programs" style="border-top: 1px solid var(--ink-20);">
+  <div class="section fade">
+    <div class="programs-intro">
+      <div>
+        <div class="section-tag">Programs</div>
+        <h2 class="display">Three paths.<br><em>One standard.</em></h2>
+      </div>
+      <p>Every program is structured, progressive, and designed specifically for young athletes. Whether your child is picking up a barbell for the first time or training for their first meet, there's a path for them.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card">
+        <div class="prog-level">Beginner</div>
+        <div class="prog-name">Foundation</div>
+        <div class="prog-desc">For athletes with little to no barbell experience. Learn the squat, bench, and deadlift from the ground up — safely and correctly.</div>
+        <ul class="prog-list">
+          <li>Technique fundamentals for all three lifts</li>
+          <li>Introduction to progressive overload</li>
+          <li>Gym safety & equipment orientation</li>
+          <li>Basic mobility and warm-up routines</li>
+        </ul>
+        <button class="prog-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get started →</button>
+      </div>
+      <div class="prog-card featured">
+        <div class="pop-badge">Most Popular</div>
+        <div class="prog-level">Intermediate</div>
+        <div class="prog-name">Strength Builder</div>
+        <div class="prog-desc">For athletes ready to train consistently and push their numbers. Built around structured programming and weekly tracking.</div>
+        <ul class="prog-list">
+          <li>Structured 3-day training program</li>
+          <li>Weekly performance review</li>
+          <li>Form checks & coaching cues</li>
+          <li>Competition prep introduction</li>
+          <li>Nutrition & recovery basics</li>
+        </ul>
+        <button class="prog-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get started →</button>
+      </div>
+      <div class="prog-card">
+        <div class="prog-level">Advanced</div>
+        <div class="prog-name">Platform Ready</div>
+        <div class="prog-desc">For athletes who want to compete. Peaking programs, meet-day strategy, and the mental prep to step on the platform with confidence.</div>
+        <ul class="prog-list">
+          <li>Peaking cycles for meet prep</li>
+          <li>Attempt selection strategy</li>
+          <li>Competition day preparation</li>
+          <li>Full performance analytics</li>
+        </ul>
+        <button class="prog-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get started →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" style="border-top: 1px solid var(--ink-20);">
+  <div class="section fade">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="section-tag">Contact</div>
+        <h2 class="display">Let's talk<br><em>strength.</em></h2>
+        <p>Reach out to book a session, ask questions, or discuss the right program for your athlete. I work with young athletes across North York and Toronto.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-item-label">Email</span>
+            <a href="mailto:aryarahbar2008@gmail.com" class="contact-item-val">aryarahbar2008@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Phone</span>
+            <a href="tel:4374402843" class="contact-item-val">437-440-2843</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Location</span>
+            <span class="contact-item-val">North York, Ontario</span>
+          </div>
+        </div>
+      </div>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required placeholder="Jane Smith" />
+          </div>
+          <div class="field">
+            <label for="age">Child's Age</label>
+            <input type="text" id="age" name="age" placeholder="e.g. 14" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="jane@email.com" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="416-000-0000" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="program">Program Interest</label>
+          <select id="program" name="program">
+            <option value="">Select a program</option>
+            <option>Foundation (Beginner)</option>
+            <option>Strength Builder (Intermediate)</option>
+            <option>Platform Ready (Advanced)</option>
+            <option>Not sure — let's talk</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Tell me about your athlete</label>
+          <textarea id="message" name="message" placeholder="Background, goals, questions..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Arya Rahbar · Youth Powerlifting Coach · North York, ON</p>
+  <span class="footer-right">Train strong. Train right.</span>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Fade-in on scroll
+  const fades = document.querySelectorAll('.fade');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  fades.forEach(el => io.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = 'Message sent ✓';
+    btn.style.background = '#2d6a4f';
+    btn.style.borderColor = '#2d6a4f';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
